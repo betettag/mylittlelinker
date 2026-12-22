@@ -104,15 +104,15 @@ export default {
   }
 };
 async function sendEmail(env, { to, subject, body }) {
-  if (!process.env.GAS_WEBHOOK_URL) {
+  if (!env.GAS_WEBHOOK_URL) {
     throw new Error("GAS_WEBHOOK_URL secret is not set in Cloudflare Worker settings.");
   }
 
-  const res = await fetch(process.env.GAS_WEBHOOK_URL, {
+  const res = await fetch(env.GAS_WEBHOOK_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      token: process.env.GAS_WEBHOOK_URL,
+      token: env.GAS_WEBHOOK_URL,
       to,
       subject,
       body
