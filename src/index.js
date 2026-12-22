@@ -112,7 +112,7 @@ async function sendEmail(env, { to, subject, body }) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      token: env.GAS_WEBHOOK_URL,
+      token: env.GAS_WEBHOOK_TOKEN,
       to,
       subject,
       body
