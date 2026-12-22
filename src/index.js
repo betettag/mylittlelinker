@@ -105,7 +105,7 @@ export default {
 };
 async function sendEmail(env, { to, subject, body }) {
   if (!env.GAS_WEBHOOK_URL) {
-    throw new Error("GAS_WEBHOOK_URL secret is not set in Cloudflare Worker settings.");
+    throw new Error(`Missing GAS_WEBHOOK_URL. Keys in env: [${Object.keys(env).join(", ")}]`);
   }
 
   const res = await fetch(env.GAS_WEBHOOK_URL, {
