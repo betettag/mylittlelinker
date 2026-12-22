@@ -20,3 +20,5 @@ VERSION.md
 .wrangler
 node_modules
 **/.DS_Store
+src/
+worker.js
